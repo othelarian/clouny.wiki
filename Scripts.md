@@ -15,9 +15,9 @@ Also, some of them are callable from `npm run` (like, nearly all of them). You c
 - `npm run list` => scripts/editions.js
 - `npm run detail` => scripts/editions.js
 
-## About arguments for commands
+### About arguments for commands
 
-First, to send arguments to an `npm run` command, use the following syntax:
+To send arguments to an `npm run` command, use the following syntax:
 
 `npm run [command] -- --[arg]`
 
@@ -31,10 +31,11 @@ Possible arguments:
 
 - `-e|--edition [EDITION]` : set the edition you want to generate
 - `-f|--force` : forcing an edition to be generated
+- `-p|--prod` : add the current version as suffix to the generated file name
 
 Export:
 
-- `async function build(edition = '', forcing = true) return boolean`
+- `async function build(edition = '', forcing = true, prod = false) return boolean`
 
 Generate a Clouny file, with the specified edition (or the default edition defined in `editions.js` otherwise). The `forcing` parameter (if calling the function) and the `-f|--force` argument (if using `npm run build`) means the generation will be rewritten. If not forced the script will check if there's already a generated file, and if it's the case then if the sources have changed since the last generation, and if not it will output a message indicated it's already the last version and stop here.
 
@@ -53,6 +54,8 @@ Export:
 - `function clean(edition = '') throw Error`
 
 Remove the `builds` directory. If an edition is specified (with the command) then only remove this edition from the `builds` directory (only one edition can be removed at a time with the argument).
+
+Note: cleaning a specific edition remove both files produced as prod and as dev (see `prod` arguments in `build` above).
 
 ## scripts/editions.js
 
