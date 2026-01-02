@@ -10,7 +10,6 @@ TODO
 
 ## Some contents
 
-
-
-TODO
+- [Editions](https://github.com/othelarian/clouny/wiki/Editions): Clouny has different editions, each with a dedicated goal, take a look to better select which one is for you
+- [Scripts](https://github.com/othelarian/clouny/wiki/Scripts): there's a set of scripts to handle building processes and stuff, like cleaning, listing editions available, etc, all of them are explained here
 
